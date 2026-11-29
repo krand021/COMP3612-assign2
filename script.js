@@ -644,12 +644,12 @@ function showBrowseProducts(products) {
 
         // wrapper for product card and cart button
         const wrapper = document.createElement("div");
-        wrapper.className = "browse-card";
+        wrapper.className = "browse-card flex flex-col";
         wrapper.appendChild(card);
         const btn = document.createElement("button");
         btn.type = "button";
         btn.textContent = "+ Add to cart";
-        btn.className = "add-to-cart btn-accent mt-4 w-full";
+        btn.className = "add-to-cart btn-accent mt-auto w-full";
         btn.dataset.productId = product.id;
         wrapper.appendChild(btn);
         parent.appendChild(wrapper);
