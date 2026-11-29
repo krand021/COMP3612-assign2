@@ -323,7 +323,8 @@
 
 
   <!-- About Us Dialog -->
-  <dialog id="aboutdialog" class="box m-auto w-full max-w-lg max-h-[80vh] overflow-y-auto bg-black p-6 text-neutral-200 backdrop:bg-black/70">
+   <!-- dims the page behind -->
+  <dialog id="aboutdialog" class="box m-auto w-full max-w-lg max-h-[80vh] overflow-y-auto bg-black p-6 text-neutral-200 backdrop:bg-black/70"> 
     <div class="flex items-start justify-between">
       <h1 class="heading">About us</h1>
       <!-- form for closing dialog -->
@@ -365,11 +366,15 @@
       <li>
         <a href="https://developer.mozilla.org/" target="_blank" class="text-accent underline">MDN</a> for many JS needs.
       </li>
+      <li>
+        Claude/ChatGPT for styling assistance with tailwind/css and troubleshooting/debugging.
+      </li>
     </ul>
 
     <h2 class="label mt-5">( Team )</h2>
-    <p class="mt-1">Built by Kieran Randall and Jaden Cowie 
-      <a href="https://github.com/krand021/COMP3612-assign2" target="_blank" class="text-accent underline">GitHub Repo</a>
+    <p class="mt-1">Built by <a href="https://www.linkedin.com/in/kieran-randall-a83ab1452/?skipRedirect=true&contentTrackingId=NHjqz9YhQp2NSWwAQX5kSA%3D%3D&viewName=premium-nav-upsell-text&upsellOrderOrigin=Tracking%3Av1%3Apremium_nav_upsell_text%3ANav%3AIn-Product" target="_blank" class="text-accent underline">Kieran Randall</a>
+      and <a href="https://www.linkedin.com/in/jaden-cowie/" target="_blank" class="text-accent underline">Jaden Cowie </a> </p>
+      <p><a href="https://github.com/krand021/COMP3612-assign2" target="_blank" class="text-accent underline">GitHub Repo</a> </p>
     </p>
 
     <form method="dialog" class="mt-6 text-right"><button class="btn-accent">Close</button></form>
@@ -456,6 +461,7 @@
       <button class="add-to-cart btn-accent w-full">+ Add to cart</button>
     </div>
   </template>
+
 
 
   <!-- toast message, shown by showToast() -->

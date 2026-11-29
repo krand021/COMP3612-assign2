@@ -35,6 +35,7 @@ document.addEventListener('DOMContentLoaded', () =>{
     document.querySelector("#cartview").addEventListener("change",updateSummary);
 });
 
+// runs once the product data is ready, saves it and fills every view
 function startSite(data){
     // fill the global products array with the data from localstorage or fetch
     products = data.products;
@@ -50,6 +51,7 @@ function startSite(data){
     updateBrowse();
 }
 
+// loads products from localstorage, or fetches and saves them the first time
 function fetchInit(){
     // only run if statement is data is not saved in local storage, ie only fetch once
     if( localStorage.getItem("data") === null){
@@ -87,10 +89,6 @@ function handleNavClick(e) {
 }
 
 
-
-
-
-
 // nav link clicked, show that view or the about popup
 function handleClickedLink(link) {
     const viewName = link.dataset.view;
@@ -116,6 +114,7 @@ function handleClickedLink(link) {
     }
 }
 
+// clicks inside the cart view: remove buttons and checkout
 function handleCartViewClick(e) {
     const clickedRemove = e.target.closest(".remove-btn");
     const clickedCheckout = e.target.closest("#checkout");
@@ -128,6 +127,8 @@ function handleCartViewClick(e) {
     }
 }
 
+
+// removes one product from the cart and redraws it
 function handleRemoveItem(clickedRemove){
     const clickedId = Number(clickedRemove.dataset.productId);
     cart = cart.filter(product => product.id !== clickedId);
@@ -135,6 +136,8 @@ function handleRemoveItem(clickedRemove){
     updateCartCount();
     showCart();
 }
+
+// empties the cart, shows a toast and goes back home
 
 function handleCheckout(){
     viewChanger("homeview");
@@ -144,6 +147,7 @@ function handleCheckout(){
     updateCartCount();
     showCart();
 }
+
 // clicks inside the single product view, specs/reviews tabs and add to cart
 function handleProductViewClick(e) {
     const clickedTab = e.target.closest("[data-tab]");
@@ -155,7 +159,7 @@ function handleProductViewClick(e) {
     }
 }
 
-
+// fills the cart table, or shows the empty message and disables checkout
 function showCart(){
     const template = document.querySelector("#cartRowTemplate");
     
@@ -193,7 +197,7 @@ function showCart(){
 }
 
 
-
+// works out merchandise, shipping, tax and total for the summary box
 function updateSummary(){
     // merch total
     const shippingType = document.querySelector("#shippingType").value;
@@ -255,16 +259,18 @@ function handleClickedTab(clickedTab) {
 }
 
 
-
+// reads the product and quantity from the single product view
 function handleAddToCart(clickedAddToCart) {
     const productId = Number(clickedAddToCart.dataset.productId);
     const quantity = Number(document.querySelector("#quantity").value);
     addProductToCart(productId, quantity);
 }
 
+// adds a product to the cart, or increases its quantity and saves it
+
 function addProductToCart(productId, quantity) {
     const product = products.find(product => product.id === productId);
-    
+
     if (!product || !(quantity > 0)) {
         return;
     }
@@ -282,7 +288,7 @@ function addProductToCart(productId, quantity) {
 }
 
 
-
+// shows a message in the corner that fades out after 4 seconds
 function showToast(msg){
     const bar = document.querySelector("#toast");
     // used a fade instead of hidden and it looks way better
@@ -294,7 +300,7 @@ function showToast(msg){
         },4000);
 }
 
-
+// updates the number beside cart in the header
 function updateCartCount(){
     let displayedAmt = 0;
     for(const item of cart){
@@ -309,7 +315,7 @@ function loadCart() {
     return JSON.parse(localStorage.getItem("cart")) || [];
 }
 
-// save the current cart array to localstorage, lab 10
+// save the current cart array to localstorage, also lab 10
 function saveCart() {
     localStorage.setItem("cart", JSON.stringify(cart));
 }
@@ -329,6 +335,7 @@ function handleClickedCard(card) {
     viewChanger("productview");
 }
 
+// fills the reviews list for one product
 function showReviews(product){
     const reviews = product.reviews;
     const template = document.querySelector("#reviewTemplate");
@@ -352,7 +359,7 @@ function showReviews(product){
 }
 
 
-
+// fills the breadcrumb with the product's category and title
 function showBreadcrumb(product) {
     document.querySelector("#crumbCategory").textContent = product.category;
     document.querySelector("#crumbTitle").textContent = product.title;
@@ -360,7 +367,7 @@ function showBreadcrumb(product) {
 
 
 
-// image, title, price, sku, rating, stock, description
+// fills the image, title, price, sku, rating, stock and description
 function showProductInfo(product) {
     const img = document.querySelector("#singleProdImage");
     img.setAttribute("src", product.images[0]);
@@ -386,7 +393,7 @@ function showProductInfo(product) {
 
 }
 
-
+// shows the product's tags as small divs
 function showTags(product) {
     const tagsBox = document.querySelector("#tags");
     tagsBox.replaceChildren();
@@ -400,7 +407,7 @@ function showTags(product) {
 }
 
 
-// weight, dimensions, warranty, shipping, returns
+// fills the weight, dimensions, warranty, shipping and returns
 function showSpecs(product) {
     const dim = product.dimensions;
     document.querySelector("#specWeight").textContent = `${product.weight} kg`;
@@ -429,6 +436,7 @@ function makeStars(rating) {
 }
 
 
+// shows the hand-picked featured products on the home view
 function showFeaturedProducts(products) {
     const parent = document.querySelector("#featuredProducts");
     parent.replaceChildren();
@@ -442,7 +450,7 @@ function showFeaturedProducts(products) {
     }
 }
 
-
+// shows one view and hides all the others
 function viewChanger(viewId) {
     const keep = VIEWIDS.find(view => view === viewId);
     for (const view of VIEWIDS) {
@@ -456,7 +464,7 @@ function viewChanger(viewId) {
 }
 
 
-
+// returns every unique category in the products
 function getAllCategories(products) {
     // As advised from the asg specs
     // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set
@@ -494,6 +502,7 @@ function setupBrowse() {
     browse.addEventListener("click", handleBrowseClick);
 }
 
+// builds a checkbox for each category in the browse filters
 function showCategoryFilters(products) {
     const template = document.querySelector("#categoryFilterTemplate");
     const parent = document.querySelector("#categoryFilters");
@@ -510,6 +519,7 @@ function showCategoryFilters(products) {
     }
 }
 
+// returns the values of every ticked checkbox matching the selector
 function getSelectedValues(selector) {
     const checkboxes = document.querySelectorAll(selector);
     const selected = [];
@@ -522,6 +532,7 @@ function getSelectedValues(selector) {
     return selected;
 }
 
+// returns only the products that match every active filter
 function filterProducts(products) {
     const name = document.querySelector("#nameFilter").value.toLowerCase();
     const minPrice = document.querySelector("#minPrice").value;
@@ -564,6 +575,8 @@ function filterProducts(products) {
     return filtered;
 }
 
+
+// sorts the products by whatever the sort dropdown says
 function sortProducts(products) {
     const sortBy = document.querySelector("#sortProducts").value;
 
@@ -602,7 +615,7 @@ function sortProducts(products) {
     return products;
 }
 
-// creates product card from product card template
+// builds one product card from the template
 function createProductCard(product) {
     const template = document.querySelector("#productCardTemplate");
     const card = template.content.cloneNode(true);
@@ -634,6 +647,7 @@ function showBrowseProducts(products) {
     }
 }
 
+// filters, sorts and redraws the browse results
 function updateBrowse() {
     // get matching products
     const filtered = filterProducts(products);
@@ -650,7 +664,7 @@ function updateBrowse() {
     showActiveFilters();
 }
 
-// clears the one filter a chip points to
+// empties every filter, then redraws the results
 function removeFilter(chip) {
     const input = document.querySelector(`#${chip.dataset.inputId}`);
 
@@ -741,6 +755,8 @@ function clearFilters() {
     }
     updateBrowse();
 }
+
+// ticks only the given category, used when a category card is clicked
 function selectCategoryFilter(category) {
     const checkboxes = document.querySelectorAll("#categoryFilters input");
 
