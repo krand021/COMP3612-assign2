@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () =>{
 });
 
 function startSite(data){
-    // fill the global products array with the data from localstorage
+    // fill the global products array with the data from localstorage or fetch
     products = data.products;
     updateCartCount();
     showFeaturedProducts(products);
@@ -264,6 +264,7 @@ function handleAddToCart(clickedAddToCart) {
 
 function addProductToCart(productId, quantity) {
     const product = products.find(product => product.id === productId);
+    
     if (!product || !(quantity > 0)) {
         return;
     }
@@ -486,31 +487,11 @@ function showCategories(products, categories, gridId) {
 }
 
 
+// browse view: one listener for every filter/sort change, one for every click
 function setupBrowse() {
-    // filters
-    document.querySelector("#nameFilter")
-        .addEventListener("input", updateBrowse);
-    document.querySelector("#minPrice")
-        .addEventListener("input", updateBrowse);
-    document.querySelector("#maxPrice")
-        .addEventListener("input", updateBrowse);
-    document.querySelector("#categoryFilters")
-        .addEventListener("change", updateBrowse);
-    document.querySelector("#ratingFilters")
-        .addEventListener("change", updateBrowse);
-
-    document.querySelector("#sortProducts")
-        .addEventListener("change", updateBrowse);
-
-    document.querySelector("#clearFilters")
-        .addEventListener("click", clearFilters);
-
-    document.querySelector("#resetFilters")
-        .addEventListener("click", clearFilters);
-
-
-    document.querySelector("#browseProducts")
-        .addEventListener("click", handleBrowseClick);
+    const browse = document.querySelector("#browseview");
+    browse.addEventListener("input", updateBrowse);
+    browse.addEventListener("click", handleBrowseClick);
 }
 
 function showCategoryFilters(products) {
@@ -521,7 +502,9 @@ function showCategoryFilters(products) {
 
     for (const category of categories) {
         const clone = template.content.cloneNode(true);
-        clone.querySelector("input").value = category;
+        const input = clone.querySelector("input");
+        input.value = category;
+        input.id = `cat-${category}`;
         clone.querySelector(".filter-category-name").textContent = category;
         parent.appendChild(clone);
     }
@@ -635,24 +618,19 @@ function createProductCard(product) {
     return card;
 }
 
+// shows the filtered/sorted products in the browse grid
 function showBrowseProducts(products) {
+    const template = document.querySelector("#browseCardTemplate");
     const parent = document.querySelector("#browseProducts");
     parent.replaceChildren();
 
     for (const product of products) {
-        const card = createProductCard(product);
+        const browseCard = template.content.cloneNode(true);
 
-        // wrapper for product card and cart button
-        const wrapper = document.createElement("div");
-        wrapper.className = "browse-card flex flex-col";
-        wrapper.appendChild(card);
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.textContent = "+ Add to cart";
-        btn.className = "add-to-cart btn-accent mt-auto w-full";
-        btn.dataset.productId = product.id;
-        wrapper.appendChild(btn);
-        parent.appendChild(wrapper);
+        browseCard.querySelector(".card-slot").appendChild(createProductCard(product));
+        browseCard.querySelector(".add-to-cart").dataset.productId = product.id;
+
+        parent.appendChild(browseCard);
     }
 }
 
@@ -672,99 +650,97 @@ function updateBrowse() {
     showActiveFilters();
 }
 
-function clearFilters() {
-    document.querySelector("#nameFilter").value = "";
-    document.querySelector("#minPrice").value = "";
-    document.querySelector("#maxPrice").value = "";
-    const checkboxes = document.querySelectorAll(
-        "#categoryFilters input, #ratingFilters input"
-    );
+// clears the one filter a chip points to
+function removeFilter(chip) {
+    const input = document.querySelector(`#${chip.dataset.inputId}`);
 
-    for (const checkbox of checkboxes) {
-        checkbox.checked = false;
+    if (input.type === "checkbox") {
+        input.checked = false;
+    } else {
+        input.value = "";
     }
     updateBrowse();
 }
 
-function createFilterChip(label, input) {
+// makes one active filter chip, storing which input it clears
+function createFilterChip(label, inputId) {
     const template = document.querySelector("#activeFilterTemplate");
     const chip = template.content.cloneNode(true);
     chip.querySelector(".filter-name").textContent = label;
-    const btn = chip.querySelector("button");
-    btn.addEventListener("click", () => {
-        if (input.type === "checkbox") {
-            input.checked = false;
-        } else {
-            input.value = "";
-        }
-        updateBrowse();
-    });
+    chip.querySelector(".filter-chip").dataset.inputId = inputId;
     return chip;
 }
 
+// shows a chip for every filter currently in use
 function showActiveFilters() {
     const parent = document.querySelector("#activeFilters");
     parent.replaceChildren();
     const name = document.querySelector("#nameFilter");
     const minPrice = document.querySelector("#minPrice");
     const maxPrice = document.querySelector("#maxPrice");
+    let chipCount = 0;
 
-    // name filter
     if (name.value !== "") {
-        parent.appendChild(
-            createFilterChip(`Name: ${name.value}`, name)
-        );
+        parent.appendChild(createFilterChip(`Name: ${name.value}`, "nameFilter"));
+        chipCount++;
     }
 
-    // category filters
-    const categories = document.querySelectorAll("#categoryFilters input");
-
-    for (const category of categories) {
+    for (const category of document.querySelectorAll("#categoryFilters input")) {
         if (category.checked) {
-            parent.appendChild(
-                createFilterChip(category.value, category)
-            );
+            parent.appendChild(createFilterChip(category.value, category.id));
+            chipCount++;
         }
     }
 
-    // rating filters
-    const ratings = document.querySelectorAll("#ratingFilters input");
-
-    for (const rating of ratings) {
+    for (const rating of document.querySelectorAll("#ratingFilters input")) {
         if (rating.checked) {
-            parent.appendChild(
-                createFilterChip(makeStars(Number(rating.value)), rating)
-            );
+            parent.appendChild(createFilterChip(makeStars(Number(rating.value)), rating.id));
+            chipCount++;
         }
     }
 
-    // minimum price filter
     if (minPrice.value !== "") {
-        parent.appendChild(
-            createFilterChip(`Over $${minPrice.value}`, minPrice)
-        );
+        parent.appendChild(createFilterChip(`Over $${minPrice.value}`, "minPrice"));
+        chipCount++;
     }
 
-    // maximum price filter
     if (maxPrice.value !== "") {
-        parent.appendChild(
-            createFilterChip(`Under $${maxPrice.value}`, maxPrice)
-        );
+        parent.appendChild(createFilterChip(`Under $${maxPrice.value}`, "maxPrice"));
+        chipCount++;
     }
 
-    // hide section if there are no active filters
-    document.querySelector("#activeFiltersSection")
-        .classList.toggle("hidden", parent.children.length === 0);
+    // hide the section if there are no active filters
+    document.querySelector("#activeFiltersSection").classList.toggle("hidden", chipCount === 0);
 }
 
+// clicks inside the browse view: clear buttons and add to cart
 function handleBrowseClick(e) {
+    const clickedClear = e.target.closest("#clearFilters, #resetFilters");
+    const clickedChip = e.target.closest(".filter-chip");
     const clickedAddToCart = e.target.closest(".add-to-cart");
-    if (clickedAddToCart !== null) {
+
+    if (clickedClear !== null) {
+        clearFilters();
+    } else if (clickedChip !== null) {
+        removeFilter(clickedChip);
+    } else if (clickedAddToCart !== null) {
         const productId = Number(clickedAddToCart.dataset.productId);
         addProductToCart(productId, 1);
     }
 }
 
+// empties every filter, then redraws the results
+function clearFilters() {
+    document.querySelector("#nameFilter").value = "";
+    document.querySelector("#minPrice").value = "";
+    document.querySelector("#maxPrice").value = "";
+    const checkboxes = document.querySelectorAll("#categoryFilters input, #ratingFilters input");
+
+    for (const checkbox of checkboxes) {
+        checkbox.checked = false;
+    }
+    updateBrowse();
+}
 function selectCategoryFilter(category) {
     const checkboxes = document.querySelectorAll("#categoryFilters input");
 

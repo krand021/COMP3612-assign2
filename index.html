@@ -109,188 +109,89 @@
 
 
     <!-- Browse View: filters + product results -->
-  <section id="browseview" class="hidden mx-auto max-w-7xl px-6 py-16">
+    <section id="browseview" class="hidden page">
+      <p class="label mb-2">( Find what you're looking for )</p>
+      <h1 class="heading">Browse.</h1>
 
-    <!-- heading -->
-    <div class="mb-12">
-      <p class="label mb-3">( Find what you're looking for )</p>
-      <h1 class="font-dot text-6xl text-white sm:text-8xl">
-        Browse.
-      </h1>
-      <p class="mt-4 text-neutral-400">
-        Explore our entire collection.
-      </p>
-    </div>
-    <div class="grid grid-cols-1 gap-10 lg:grid-cols-[240px_1fr]">
+      <div class="flex gap-10">
 
-      <!-- filter sidebar -->
-      <aside id="browseFilters">
-        <div class="mb-6 flex items-center justify-between">
-          <h2 class="font-dot text-3xl text-white">Filters.</h2>
-          <button id="clearFilters"
-            class="label cursor-pointer hover:text-accent">
-            Clear all
-          </button>
-        </div>
-        <div class="divide-y divide-neutral-800 border-y border-neutral-800">
-
+        <!-- filter sidebar -->
+        <aside id="browseFilters" class="w-56">
+          <div class="flex justify-between">
+            <h2 class="label">Filters</h2>
+            <button id="clearFilters" class="nav-link text-sm">Clear all</button>
+          </div>
+          <!-- details tag https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details -->
           <!-- name filter -->
-          <details class="group py-6" open>
-            <summary class="flex cursor-pointer list-none items-center justify-between font-medium text-white">
-              Name
-              <span class="text-neutral-500 transition-transform group-open:rotate-45">
-                +
-              </span>
-            </summary>
-            <div class="mt-5">
-              <input id="nameFilter" type="search"
-                aria-label="Filter by product name"
-                placeholder="Search products..."
-                class="w-full rounded-lg border border-neutral-800 bg-neutral-950 px-4 py-3 text-sm text-white placeholder:text-neutral-600 focus:border-accent focus:outline-none">
-            </div>
+          <details open class="mt-6">
+            <summary class="label mb-2 cursor-pointer">Name</summary>
+            <input id="nameFilter" type="text" placeholder="Search products..." class="field w-full">
           </details>
 
-          <!-- category filter -->
-          <details class="group py-6" open>
-            <summary class="flex cursor-pointer list-none items-center justify-between font-medium text-white">
-              Category
-              <span class="text-neutral-500 transition-transform group-open:rotate-45">
-                +
-              </span>
-            </summary>
-
-            <!-- categories added dynamically by JS -->
-            <div id="categoryFilters"
-              class="mt-5 flex max-h-72 flex-col gap-3 overflow-y-auto">
-            </div>
+          <!-- category filter (checkboxes added by JS) -->
+          <details open class="mt-6">
+            <summary class="label mb-2 cursor-pointer">Category</summary>
+            <div id="categoryFilters" class="max-h-60 overflow-y-auto"></div>
           </details>
 
           <!-- rating filter -->
-          <details class="group py-6" open>
-            <summary class="flex cursor-pointer list-none items-center justify-between font-medium text-white">
-              Rating
-              <span class="text-neutral-500 transition-transform group-open:rotate-45">
-                +
-              </span>
-            </summary>
-            <div id="ratingFilters" class="mt-5 flex flex-col gap-3">
-              <label class="flex cursor-pointer items-center gap-3">
-                <input type="checkbox" name="rating" value="5"
-                  class="h-4 w-4 accent-accent">
-                <span class="tracking-wider text-accent">★★★★★</span>
-              </label>
-              <label class="flex cursor-pointer items-center gap-3">
-                <input type="checkbox" name="rating" value="4"
-                  class="h-4 w-4 accent-accent">
-                <span class="tracking-wider text-accent">★★★★<span
-                    class="text-neutral-700">★</span></span>
-              </label>
-              <label class="flex cursor-pointer items-center gap-3">
-                <input type="checkbox" name="rating" value="3"
-                  class="h-4 w-4 accent-accent">
-                <span class="tracking-wider text-accent">★★★<span
-                    class="text-neutral-700">★★</span></span>
-              </label>
-              <label class="flex cursor-pointer items-center gap-3">
-                <input type="checkbox" name="rating" value="2"
-                  class="h-4 w-4 accent-accent">
-                <span class="tracking-wider text-accent">★★<span
-                    class="text-neutral-700">★★★</span></span>
-              </label>
-              <label class="flex cursor-pointer items-center gap-3">
-                <input type="checkbox" name="rating" value="1"
-                  class="h-4 w-4 accent-accent">
-                <span class="tracking-wider text-accent">★<span
-                    class="text-neutral-700">★★★★</span></span>
-              </label>
+          <details open class="mt-6">
+            <summary class="label mb-2 cursor-pointer">Rating</summary>
+            <div id="ratingFilters">
+            <label class="block"><input type="checkbox" name="rating" value="5" id="rating5"> ★★★★★</label>
+            <label class="block"><input type="checkbox" name="rating" value="4" id="rating4"> ★★★★☆</label>
+            <label class="block"><input type="checkbox" name="rating" value="3" id="rating3"> ★★★☆☆</label>
+            <label class="block"><input type="checkbox" name="rating" value="2" id="rating2"> ★★☆☆☆</label>
+            <label class="block"><input type="checkbox" name="rating" value="1" id="rating1"> ★☆☆☆☆</label>
             </div>
           </details>
 
           <!-- price filter -->
-          <details class="group py-6" open>
-            <summary class="flex cursor-pointer list-none items-center justify-between font-medium text-white">
-              Price
-              <span class="text-neutral-500 transition-transform group-open:rotate-45">
-                +
-              </span>
-            </summary>
-            <div class="mt-5 flex flex-col gap-4">
-              <div class="flex flex-col gap-2">
-                <label for="minPrice" class="label">Over ($)</label>
-                <input id="minPrice" type="number" min="0" step="0.01"
-                  placeholder="No minimum"
-                  class="w-full rounded-lg border border-neutral-800 bg-neutral-950 px-4 py-3 font-mono text-sm text-white focus:border-accent focus:outline-none">
-              </div>
-              <div class="flex flex-col gap-2">
-                <label for="maxPrice" class="label">Under ($)</label>
-                <input id="maxPrice" type="number" min="0" step="0.01"
-                  placeholder="No maximum"
-                  class="w-full rounded-lg border border-neutral-800 bg-neutral-950 px-4 py-3 font-mono text-sm text-white focus:border-accent focus:outline-none">
-              </div>
-            </div>
+          <details open class="mt-6">
+            <summary class="label mb-2 cursor-pointer">Price</summary>
+            <label for="minPrice" class="text-sm text-neutral-400">Over ($)</label>
+            <input id="minPrice" type="number" min="0" class="field mb-2 w-full">
+            <label for="maxPrice" class="text-sm text-neutral-400">Under ($)</label>
+            <input id="maxPrice" type="number" min="0" class="field w-full">
           </details>
-        </div>
-      </aside>
+        </aside>
 
 
-      <!-- product results -->
-      <div class="min-w-0">
+        <!-- product results -->
+        <div class="flex-1">
 
-        <!-- result count and sorting -->
-        <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h2 class="font-dot text-3xl text-white">Results.</h2>
-            <p id="resultCount" class="label mt-2" aria-live="polite">
-              0 products
-            </p>
+          <!-- result count and sorting -->
+          <div class="mb-4 flex items-center justify-between">
+            <p id="resultCount" class="label">0 products</p>
+            <div>
+              <label for="sortProducts" class="label mr-2">Sort by</label>
+              <select id="sortProducts" class="field">
+                <option value="name">Name (A-Z)</option>
+                <option value="priceAsc">Price (Low to High)</option>
+                <option value="priceDesc">Price (High to Low)</option>
+                <option value="category">Category (A-Z)</option>
+              </select>
+            </div>
           </div>
 
-          <!-- sort selector -->
-          <div class="flex items-center gap-3">
-            <label for="sortProducts" class="label">Sort by</label>
-            <select id="sortProducts"
-              class="cursor-pointer rounded-lg border border-neutral-800 bg-neutral-950 px-4 py-3 font-mono text-xs text-white focus:border-accent focus:outline-none">
-              <option value="name">Name (A-Z)</option>
-              <option value="priceAsc">Price (Low to High)</option>
-              <option value="priceDesc">Price (High to Low)</option>
-              <option value="category">Category (A-Z)</option>
-            </select>
+          <!-- currently applied filters (chips added by JS) -->
+          <div id="activeFiltersSection" class="hidden mb-6">
+            <p class="label mb-2">Active filters</p>
+            <div id="activeFilters" class="flex flex-wrap gap-2"></div>
           </div>
 
-        </div>
-
-        <!-- currently applied filters -->
-        <div id="activeFiltersSection"
-          class="hidden mb-8 border-y border-neutral-800 py-5">
-          <p class="label mb-3">Active filters</p>
-
-          <!-- filter chips added dynamically by JS -->
-          <div id="activeFilters" class="flex flex-wrap gap-2">
+          <!-- shown when no products match -->
+          <div id="noResults" class="hidden box p-10 text-center">
+            <p class="text-neutral-400">No products match your filters.</p>
+            <button id="resetFilters" class="btn-accent mt-4">Clear filters</button>
           </div>
+
+          <!-- product cards added by JS -->
+          <div id="browseProducts" class="grid grid-cols-3 gap-6"></div>
         </div>
 
-
-        <!-- displayed when no products match -->
-        <div id="noResults"
-          class="hidden rounded-xl border border-neutral-800 bg-neutral-950 px-6 py-20 text-center">
-          <h3 class="font-dot text-4xl text-white">
-            No results.
-          </h3>
-          <p class="mt-4 text-neutral-400">
-            No products match your selected filters.
-          </p>
-          <button id="resetFilters" class="btn-accent mt-6">
-            Clear filters
-          </button>
-        </div>
-
-        <!-- product cards added dynamically by JS -->
-        <div id="browseProducts"
-          class="grid grid-cols-4 gap-6">
-        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
 
 
@@ -469,6 +370,7 @@
     <h2 class="label mt-5">( Team )</h2>
     <p class="mt-1">Built by Kieran Randall and Jaden Cowie 
       <a href="https://github.com/krand021/COMP3612-assign2" target="_blank" class="text-accent underline">GitHub Repo</a>
+    </p>
 
     <form method="dialog" class="mt-6 text-right"><button class="btn-accent">Close</button></form>
   </dialog>
@@ -533,25 +435,28 @@
   </template>
 
   <!-- category filter checkbox -->
-<template id="categoryFilterTemplate">
-  <label class="flex cursor-pointer items-center gap-3 text-sm text-neutral-400 hover:text-white">
+  <template id="categoryFilterTemplate">
+    <label class="block capitalize">
+      <input type="checkbox" name="category">
+      <span class="filter-category-name"></span>
+    </label>
+  </template>
 
-    <input type="checkbox" name="category"
-      class="h-4 w-4 accent-accent">
+  <!-- currently applied filter -->
+  <template id="activeFilterTemplate">
+    <button class="filter-chip rounded border border-neutral-700 px-2 py-1 text-sm hover:border-accent">
+      <span class="filter-name"></span> x
+    </button>
+  </template>
 
-    <span class="filter-category-name capitalize"></span>
+  <!-- browse card: product card and add to cart button -->
+  <template id="browseCardTemplate">
+    <div class="browse-card">
+      <div class="card-slot"></div>
+      <button class="add-to-cart btn-accent w-full">+ Add to cart</button>
+    </div>
+  </template>
 
-  </label>
-</template>
-
-<!-- currently applied filter -->
-<template id="activeFilterTemplate">
-  <button type="button"
-    class="filter-chip flex items-center gap-3 rounded-full border border-neutral-700 px-4 py-2 font-mono text-xs hover:border-accent hover:text-accent">
-    <span class="filter-name"></span>
-    <span>&times;</span>
-  </button>
-</template>
 
   <!-- toast message, shown by showToast() -->
   <div id="toast" class="pointer-events-none fixed right-6 bottom-6 rounded-md bg-accent px-5 py-3 font-mono font-bold text-black opacity-0 transition-opacity duration-500"></div>

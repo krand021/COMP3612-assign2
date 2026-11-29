@@ -6,47 +6,38 @@
   --font-mono: "Space Mono", monospace; /* small labels and prices */
 }
 
-/* shared across views different */
 @layer components {
   .page {
     @apply mx-auto max-w-6xl px-6 py-10;
   }
 
-  /* Dot-matrix section */
   .heading {
     @apply mb-6 font-dot text-4xl text-white;
   }
 
-  /* grey mono text for labels */
   .label {
     @apply font-mono text-sm text-neutral-500 uppercase;
   }
 
-  /* bordered box */
   .box {
     @apply rounded-md border border-neutral-800;
   }
 
-  /* header/footer links */
   .nav-link {
     @apply text-neutral-400 hover:text-white;
   }
 
-  /* main button */
   .btn-accent {
     @apply rounded-md bg-accent px-5 py-2 font-mono font-bold text-black hover:bg-lime-300 disabled:opacity-40;
   }
 
-  /* inputs and selects */
   .field {
     @apply rounded-md border border-neutral-700 bg-black px-3 py-2 text-white;
   }
-  /* product tags, created by JS in showTags() */
   .tag-pill {
     @apply rounded border border-neutral-700 px-2 py-1 text-xs text-neutral-300;
   }
 
-  /* reviews tab buttons JS adds .active to the open */
   .tab-btn {
     @apply border-b-2 border-transparent px-1 pb-2 font-mono text-neutral-400 hover:text-white;
   }
